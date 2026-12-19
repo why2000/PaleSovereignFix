@@ -1,0 +1,7 @@
+x64/
+Release/
+Debug/
+*.log
+*.user
+.vs/
+SovereignFix.zip

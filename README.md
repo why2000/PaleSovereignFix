@@ -1,0 +1,40 @@
+# Sovereign Fix
+
+A POEFixer plugin that works around a Path of Exile 2 bug with the unique jewel Pale Sovereign's Demand.
+
+After every area change (maps, hideout, towns), the jewel's affinities stop applying to weapon set II. Weapon set I keeps them. Taking the jewel out of its passive tree socket and putting it back restores them until the next area change. This plugin does that for you right after each map loads.
+
+> **Disclaimer.** This plugin is provided for testing the POEFixer framework only. It is a plugin for POEFixer and is meant to run only under it. It is not part of the framework itself. It sends mouse and keyboard input to the game. Using it with your own game account is entirely at your own risk. It is provided "as is", without warranty of any kind, and the author accepts no responsibility for any consequence of its use, including action taken against your account.
+
+## Install
+
+Download `SovereignFix.zip` from the Releases page and extract it into the POEFixer folder. It creates `Plugins\SovereignFix\`. Then enable the plugin in the Plugins tab.
+
+## Use
+
+1. Open the plugin's settings. If the passive tree doesn't open with P in your game, set the **Passive tree key**.
+2. Play as usual. About 1 second after a new area loads, the plugin opens the passive tree, right-clicks the jewel out of its socket, puts it back and closes the tree. The game is paused while the tree is open.
+
+On weapon set II the plugin first checks whether the affinities already work, and does nothing if they do. On weapon set I it can't see the state of weapon set II, so it always re-sockets.
+
+Towns and hideouts are left alone unless **Also in town and hideout** is on. An optional **Fix key** re-sockets the jewel once whenever you press it in the game.
+
+Press Esc to stop a running fix. If the plugin is stopped while the jewel is on your cursor, it tells you so, and you put the jewel back by hand.
+
+## How it works
+
+- The jewel's socket position comes from the game's passive jewel inventory, which gives each socketed jewel's rectangle on screen while the passive tree is open. Nothing has to be set up, but the socket must be inside the tree view the game opens with.
+- Each step waits until the game shows it happened: the tree is open, the jewel left the socket, the jewel is back.
+- Whether the affinities work is read from the player's stats. The plugin remembers which stats appear after its first re-socket, so a patch that renumbers stats doesn't break it.
+- The game's memory is only read, never written. Input is sent with the normal Windows input functions.
+
+## Build
+
+The plugin compiles against the POEFixer plugin SDK, which is not included here.
+
+1. Clone [POEFixer/ExamplePlugin](https://github.com/POEFixer/ExamplePlugin). It has the `POEFixer/` SDK folder, `tools/` and the `Directory.Build.*` files.
+2. Copy `SovereignFix.sln` and `Plugins/SovereignFix/` from this repository into that clone.
+3. Open `SovereignFix.sln` and build **Release | x64**. The DLL is written to `x64\Release\Plugins\SovereignFix\SovereignFix.dll`.
+4. Run `python make_zip.py <path of the clone>` to build `SovereignFix.zip`.
+
+After editing `lang/en.json`, run `python tools/plugin_i18n/gen.py Plugins/SovereignFix`. To check every language, run `python tools/plugin_i18n/gen.py --gate --check Plugins/SovereignFix`.
