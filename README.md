@@ -8,7 +8,7 @@ After every area change (maps, hideout, towns), the jewel's affinities stop appl
 
 ## Install
 
-Download `SovereignFix.zip` from the Releases page and extract it into the POEFixer folder. It creates `Plugins\SovereignFix\`. Then enable the plugin in the Plugins tab.
+Download `PaleSovereignFix.zip` from the Releases page and extract it into the POEFixer folder. It creates `Plugins\SovereignFix\`. Then enable the plugin in the Plugins tab.
 
 ## Use
 
@@ -43,6 +43,6 @@ The plugin compiles against the POEFixer plugin SDK, which is not included here.
 1. Clone [POEFixer/ExamplePlugin](https://github.com/POEFixer/ExamplePlugin). It has the `POEFixer/` SDK folder, `tools/` and the `Directory.Build.*` files.
 2. Copy `SovereignFix.sln` and `Plugins/SovereignFix/` from this repository into that clone.
 3. Open `SovereignFix.sln` and build **Release | x64**. The DLL is written to `x64\Release\Plugins\SovereignFix\SovereignFix.dll`.
-4. Run `python make_zip.py <path of the clone>` to build `SovereignFix.zip`.
+4. Run `python make_zip.py <path of the clone>` to build `PaleSovereignFix.zip`.
 
 After editing `lang/en.json`, run `python tools/plugin_i18n/gen.py Plugins/SovereignFix`. To check every language, run `python tools/plugin_i18n/gen.py --gate --check Plugins/SovereignFix`.

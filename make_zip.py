@@ -1,7 +1,7 @@
 import zipfile, glob, os
 import sys
 src = sys.argv[1] if len(sys.argv) > 1 else "."   # the ExamplePlugin clone the plugin was built in
-out = "SovereignFix.zip"
+out = "PaleSovereignFix.zip"   # named after the repository: the Plugin Manager looks for this name
 files = [(os.path.join(src, r"x64\Release\Plugins\SovereignFix\SovereignFix.dll"), "Plugins/SovereignFix/SovereignFix.dll")]
 for p in sorted(glob.glob(os.path.join(src, r"Plugins\SovereignFix\lang\*.json"))):
     files.append((p, "Plugins/SovereignFix/lang/" + os.path.basename(p)))
