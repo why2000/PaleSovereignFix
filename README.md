@@ -28,6 +28,8 @@ Press Esc to stop a running fix. If the plugin is stopped while the jewel is on 
 - Whether the affinities work is read from the player's stats. The plugin remembers which stats appear after its first re-socket, so a patch that renumbers stats doesn't break it.
 - The game's memory is only read, never written. Input is sent with the normal Windows input functions.
 
+[MAINTENANCE.md](MAINTENANCE.md) lists what may need updating after a game patch.
+
 ## Build
 
 The plugin compiles against the POEFixer plugin SDK, which is not included here.
