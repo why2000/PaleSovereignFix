@@ -10,7 +10,7 @@
     "settings_town_tip": "預設關閉。這個問題在城鎮和藏身處也會發生，但只有戰鬥的地方才有影響，所以除非開啟這個選項，插件不會在城鎮和藏身處動作。",
     "settings_tree_key": "天賦樹按鍵",
     "settings_tree_key_tip": "在遊戲中打開天賦樹的按鍵。預設是 P。",
-    "settings_fix_key": "修正鍵",
+    "settings_fix_key": "修正鍵（選填）",
     "settings_fix_key_tip": "選填。在遊戲中按這個鍵會重新放入珠寶一次，例如在藏身處使用。預設為空。",
     "result_area_changed": "因為區域改變而停止。",
     "result_cancelled": "已用 Esc 停止。",

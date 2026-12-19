@@ -10,7 +10,7 @@
     "settings_town_tip": "Desligado por padrão. O bug acontece também em cidades e esconderijos, mas só importa onde você luta, então o plugin não mexe neles a menos que isto esteja ligado.",
     "settings_tree_key": "Tecla da árvore passiva",
     "settings_tree_key_tip": "A tecla que abre a árvore passiva no jogo. P por padrão.",
-    "settings_fix_key": "Tecla de correção",
+    "settings_fix_key": "Tecla de correção (opcional)",
     "settings_fix_key_tip": "Opcional. Aperte esta tecla no jogo para encaixar a joia de novo uma vez, por exemplo no esconderijo. Vazia por padrão.",
     "result_area_changed": "Parado porque a área mudou.",
     "result_cancelled": "Parado com Esc.",

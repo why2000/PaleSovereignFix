@@ -10,7 +10,7 @@
     "settings_town_tip": "初期設定はオフです。この不具合は街や隠れ家でも起きますが、影響があるのは戦う場所だけなので、オンにしない限り街と隠れ家では何もしません。",
     "settings_tree_key": "パッシブツリーのキー",
     "settings_tree_key_tip": "ゲーム内でパッシブツリーを開くキーです。初期設定はPです。",
-    "settings_fix_key": "修正キー",
+    "settings_fix_key": "修正キー（任意）",
     "settings_fix_key_tip": "任意設定です。ゲーム内でこのキーを押すと、ジュエルを一度入れ直します。隠れ家などで使えます。初期設定は空です。",
     "result_area_changed": "エリアが変わったため中止しました。",
     "result_cancelled": "Escで中止しました。",

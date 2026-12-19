@@ -10,7 +10,7 @@
     "settings_town_tip": "Standardmäßig aus. Der Fehler tritt auch in Städten und Verstecken auf, zählt aber nur dort, wo du kämpfst. Daher lässt das Plugin sie in Ruhe, außer diese Option ist an.",
     "settings_tree_key": "Taste für den Passivbaum",
     "settings_tree_key_tip": "Die Taste, die im Spiel den Passivbaum öffnet. Standard ist P.",
-    "settings_fix_key": "Korrekturtaste",
+    "settings_fix_key": "Korrekturtaste (optional)",
     "settings_fix_key_tip": "Optional. Ein Druck auf diese Taste im Spiel setzt das Juwel einmal neu ein, zum Beispiel im Versteck. Standardmäßig leer.",
     "result_area_changed": "Abgebrochen, weil sich das Gebiet geändert hat.",
     "result_cancelled": "Mit Esc abgebrochen.",

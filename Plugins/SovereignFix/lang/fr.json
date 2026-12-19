@@ -10,7 +10,7 @@
     "settings_town_tip": "Désactivé par défaut. Le bug se produit aussi en ville et au repaire, mais il ne compte que là où vous combattez, donc le plugin n'y touche pas sauf si cette option est activée.",
     "settings_tree_key": "Touche de l'arbre passif",
     "settings_tree_key_tip": "La touche qui ouvre l'arbre passif dans le jeu. P par défaut.",
-    "settings_fix_key": "Touche de correction",
+    "settings_fix_key": "Touche de correction (facultatif)",
     "settings_fix_key_tip": "Facultatif. Appuyez sur cette touche dans le jeu pour remettre le joyau une fois, par exemple au repaire. Vide par défaut.",
     "result_area_changed": "Arrêté parce que la zone a changé.",
     "result_cancelled": "Arrêté avec Échap.",

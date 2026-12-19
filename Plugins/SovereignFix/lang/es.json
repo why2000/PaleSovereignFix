@@ -10,7 +10,7 @@
     "settings_town_tip": "Desactivado por defecto. El fallo también ocurre en ciudades y escondites, pero solo importa donde luchas, así que el plugin no los toca salvo que actives esto.",
     "settings_tree_key": "Tecla del árbol de pasivas",
     "settings_tree_key_tip": "La tecla que abre el árbol de pasivas en el juego. P por defecto.",
-    "settings_fix_key": "Tecla de corrección",
+    "settings_fix_key": "Tecla de corrección (opcional)",
     "settings_fix_key_tip": "Opcional. Pulsa esta tecla en el juego para volver a engastar la joya una vez, por ejemplo en un escondite. Vacía por defecto.",
     "result_area_changed": "Detenido porque cambió la zona.",
     "result_cancelled": "Detenido con Esc.",
