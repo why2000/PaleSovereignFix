@@ -18,10 +18,12 @@
     "result_not_safe": "Não executado. O jogo não estava em primeiro plano ou o menu do POEFixer estava aberto.",
     "result_no_jewel": "Nenhuma Exigência do Soberano Pálido encontrada na árvore passiva.",
     "result_not_needed": "As afinidades já funcionam nesta área. Nada a fazer.",
-    "result_off_screen": "O encaixe da joia está fora da vista da árvore passiva. Abra a árvore, mova a vista até o encaixe aparecer e feche de novo.",
+    "result_off_screen": "Não foi possível trazer o encaixe da joia para a vista da árvore passiva. Abra a árvore, mova a vista até o encaixe aparecer e feche de novo.",
     "result_tree_failed": "A árvore passiva não abriu. Confira a tecla da árvore passiva.",
     "result_pick_failed": "O clique no encaixe não tirou a joia. Nada mudou.",
     "result_place_failed": "A joia não voltou para o encaixe. Ela provavelmente está no cursor, coloque de volta à mão.",
     "result_done": "Joia encaixada de novo.",
-    "result_skipped_town": "Cidade ou esconderijo, nada foi feito. Ligue \"Também em cidades e no esconderijo\" para corrigir aqui também."
+    "result_skipped_town": "Cidade ou esconderijo, nada foi feito. Ligue \"Também em cidades e no esconderijo\" para corrigir aqui também.",
+    "result_pan_failed": "Não foi possível mover a vista da árvore passiva até o encaixe da joia. Abra a árvore, mova a vista até o encaixe aparecer e feche de novo.",
+    "result_still_missing": "A joia foi encaixada de novo duas vezes, mas as afinidades ainda não aparecem no conjunto de armas II. Tire e coloque de volta à mão."
 }

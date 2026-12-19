@@ -18,10 +18,12 @@
     "result_not_safe": "Non exécuté. Le jeu n'était pas au premier plan ou le menu POEFixer était ouvert.",
     "result_no_jewel": "Aucune Exigence de la Souveraine pâle trouvée dans l'arbre passif.",
     "result_not_needed": "Les affinités fonctionnent déjà dans cette zone. Rien à faire.",
-    "result_off_screen": "La châsse du joyau est hors de la vue de l'arbre passif. Ouvrez l'arbre, déplacez la vue jusqu'à voir la châsse et refermez-le.",
+    "result_off_screen": "Impossible d'amener la châsse du joyau dans la vue de l'arbre passif. Ouvrez l'arbre, déplacez la vue jusqu'à voir la châsse et refermez-le.",
     "result_tree_failed": "L'arbre passif ne s'est pas ouvert. Vérifiez la touche de l'arbre passif.",
     "result_pick_failed": "Le clic sur la châsse n'a pas retiré le joyau. Rien n'a changé.",
     "result_place_failed": "Le joyau n'est pas revenu dans sa châsse. Il est sans doute sur votre curseur, remettez-le à la main.",
     "result_done": "Joyau remis dans sa châsse.",
-    "result_skipped_town": "Ville ou repaire, rien n'a été fait. Activez \"Aussi en ville et au repaire\" pour corriger ici aussi."
+    "result_skipped_town": "Ville ou repaire, rien n'a été fait. Activez \"Aussi en ville et au repaire\" pour corriger ici aussi.",
+    "result_pan_failed": "Impossible de déplacer la vue de l'arbre passif jusqu'à la châsse du joyau. Ouvrez l'arbre, déplacez la vue jusqu'à voir la châsse et refermez-le.",
+    "result_still_missing": "Le joyau a été remis deux fois, mais les affinités ne s'appliquent toujours pas au set d'armes II. Retirez-le et remettez-le à la main."
 }

@@ -18,10 +18,12 @@
     "result_not_safe": "No se ejecutó. El juego no estaba en primer plano o el menú de POEFixer estaba abierto.",
     "result_no_jewel": "No se encontró Exigencia del Soberano pálido en el árbol de pasivas.",
     "result_not_needed": "Las afinidades ya funcionan en esta zona. No hay nada que hacer.",
-    "result_off_screen": "El engaste de la joya está fuera de la vista del árbol de pasivas. Abre el árbol, mueve la vista hasta que se vea el engaste y vuelve a cerrarlo.",
+    "result_off_screen": "No se pudo llevar el engaste de la joya a la vista del árbol de pasivas. Abre el árbol, mueve la vista hasta que se vea el engaste y vuelve a cerrarlo.",
     "result_tree_failed": "El árbol de pasivas no se abrió. Revisa la tecla del árbol de pasivas.",
     "result_pick_failed": "El clic en el engaste no sacó la joya. No cambió nada.",
     "result_place_failed": "La joya no volvió a su engaste. Probablemente está en el cursor, vuelve a ponerla a mano.",
     "result_done": "Joya engastada de nuevo.",
-    "result_skipped_town": "Ciudad o escondite, no se hizo nada. Activa \"También en ciudades y escondites\" para corregirlo aquí también."
+    "result_skipped_town": "Ciudad o escondite, no se hizo nada. Activa \"También en ciudades y escondites\" para corregirlo aquí también.",
+    "result_pan_failed": "No se pudo mover la vista del árbol de pasivas hasta el engaste de la joya. Abre el árbol, mueve la vista hasta que se vea el engaste y vuelve a cerrarlo.",
+    "result_still_missing": "La joya se engastó de nuevo dos veces, pero las afinidades siguen sin aparecer con el set de armas II. Sácala y vuelve a ponerla a mano."
 }

@@ -18,10 +18,12 @@
     "result_not_safe": "Not run. The game was not in front, or the POEFixer menu was open.",
     "result_no_jewel": "No Pale Sovereign's Demand found in the passive tree.",
     "result_not_needed": "The affinities already work in this area. Nothing to do.",
-    "result_off_screen": "The jewel's socket is outside the passive tree view. Open the tree, move the view so the socket is visible and close it again.",
+    "result_off_screen": "The jewel's socket could not be brought into the passive tree view. Open the tree, move the view so the socket is visible and close it again.",
     "result_tree_failed": "The passive tree did not open. Check the passive tree key.",
     "result_pick_failed": "Clicking the socket did not take the jewel out. Nothing changed.",
     "result_place_failed": "The jewel did not go back into its socket. It is probably on your cursor, put it back by hand.",
     "result_done": "Jewel re-socketed.",
-    "result_skipped_town": "Town or hideout, left alone. Turn on \"Also in town and hideout\" to fix it here too."
+    "result_skipped_town": "Town or hideout, left alone. Turn on \"Also in town and hideout\" to fix it here too.",
+    "result_pan_failed": "The passive tree view could not be moved to the jewel's socket. Open the tree, move the view so the socket is visible and close it again.",
+    "result_still_missing": "The jewel was re-socketed twice, but the affinities still do not show on weapon set II. Take it out and put it back by hand."
 }

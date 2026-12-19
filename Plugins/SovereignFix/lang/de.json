@@ -18,10 +18,12 @@
     "result_not_safe": "Nicht ausgeführt. Das Spiel war nicht im Vordergrund oder das POEFixer-Menü war offen.",
     "result_no_jewel": "Keine Forderung der Blassen Herrscherin im Passivbaum gefunden.",
     "result_not_needed": "Die Affinitäten wirken in diesem Gebiet bereits. Nichts zu tun.",
-    "result_off_screen": "Die Fassung des Juwels liegt außerhalb der Ansicht des Passivbaums. Öffne den Baum, verschiebe die Ansicht, bis die Fassung sichtbar ist, und schließe ihn wieder.",
+    "result_off_screen": "Die Fassung des Juwels konnte nicht in die Ansicht des Passivbaums gebracht werden. Öffne den Baum, verschiebe die Ansicht, bis die Fassung sichtbar ist, und schließe ihn wieder.",
     "result_tree_failed": "Der Passivbaum hat sich nicht geöffnet. Prüfe die Taste für den Passivbaum.",
     "result_pick_failed": "Der Klick auf die Fassung hat das Juwel nicht herausgenommen. Nichts wurde geändert.",
     "result_place_failed": "Das Juwel ist nicht in seine Fassung zurückgekehrt. Es hängt wahrscheinlich am Mauszeiger, setze es von Hand wieder ein.",
     "result_done": "Juwel neu eingesetzt.",
-    "result_skipped_town": "Stadt oder Versteck, nichts unternommen. Schalte \"Auch in Städten und im Versteck\" ein, um es auch hier zu korrigieren."
+    "result_skipped_town": "Stadt oder Versteck, nichts unternommen. Schalte \"Auch in Städten und im Versteck\" ein, um es auch hier zu korrigieren.",
+    "result_pan_failed": "Die Ansicht des Passivbaums ließ sich nicht zur Fassung des Juwels verschieben. Öffne den Baum, verschiebe die Ansicht, bis die Fassung sichtbar ist, und schließe ihn wieder.",
+    "result_still_missing": "Das Juwel wurde zweimal neu eingesetzt, aber die Affinitäten fehlen auf Waffenset II weiterhin. Nimm es von Hand heraus und setze es wieder ein."
 }

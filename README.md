@@ -19,12 +19,18 @@ On weapon set II the plugin first checks whether the affinities already work, an
 
 Towns and hideouts are left alone unless **Also in town and hideout** is on. An optional **Fix key** re-sockets the jewel once whenever you press it in the game.
 
+If the socket is outside the tree view, the plugin zooms the tree out and drags it until the socket is in view. Each drag starts on empty space, never on a passive, so no point can be allocated. If the tree was already open when the fix started, it stays open afterwards.
+
+While a fix runs, your own mouse is blocked, so moving it can't throw the clicks or drags off. The block ends as soon as the jewel is back in its socket, when the fix stops for any reason, and after 4 seconds at the latest. The keyboard is never blocked.
+
+After the tree closes, the plugin checks on weapon set II that the affinities are back, and runs the fix once more with slower clicks if they aren't.
+
 Press Esc to stop a running fix. If the plugin is stopped while the jewel is on your cursor, it tells you so, and you put the jewel back by hand.
 
 ## How it works
 
-- The jewel's socket position comes from the game's passive jewel inventory, which gives each socketed jewel's rectangle on screen while the passive tree is open. Nothing has to be set up, but the socket must be inside the tree view the game opens with.
-- Each step waits until the game shows it happened: the tree is open, the jewel left the socket, the jewel is back.
+- The jewel's socket position comes from the game's passive jewel inventory, which gives each socketed jewel's rectangle on screen while the passive tree is open. Nothing has to be set up. While the plugin zooms and drags, it follows the socket's own tree element, which can be read every frame.
+- The clicks follow each other without waiting. One reading at the end confirms the jewel is back in its socket.
 - Whether the affinities work is read from the player's stats. The plugin remembers which stats appear after its first re-socket, so a patch that renumbers stats doesn't break it.
 - The game's memory is only read, never written. Input is sent with the normal Windows input functions.
 
