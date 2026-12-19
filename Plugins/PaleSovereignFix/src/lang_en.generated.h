@@ -23,6 +23,7 @@ inline constexpr PluginSDK::I18n::Entry kPluginLangEn[] = {
     { "result_skipped_town", "Town or hideout, left alone. Turn on \"Also in town and hideout\" to fix it here too." },
     { "result_still_missing", "The jewel was re-socketed twice, but the affinities still do not show on weapon set II. Take it out and put it back by hand." },
     { "result_tree_failed", "The passive tree did not open. Check the passive tree key." },
+    { "result_tree_wait", "The passive tree could not open, for example before a battle starts. The fix runs again once the screen changes." },
     { "settings_auto", "Fix automatically after each map change" },
     { "settings_auto_tip", "About 1 second after a new area loads, the plugin opens the passive tree, re-sockets the jewel and closes the tree. On weapon set II it skips this when the affinities already work." },
     { "settings_fix_key", "Fix key (optional)" },

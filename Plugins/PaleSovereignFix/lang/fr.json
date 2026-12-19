@@ -25,5 +25,6 @@
     "result_done": "Joyau remis dans sa châsse.",
     "result_skipped_town": "Ville ou repaire, rien n'a été fait. Activez \"Aussi en ville et au repaire\" pour corriger ici aussi.",
     "result_pan_failed": "Impossible de déplacer la vue de l'arbre passif jusqu'à la châsse du joyau. Ouvrez l'arbre, déplacez la vue jusqu'à voir la châsse et refermez-le.",
-    "result_still_missing": "Le joyau a été remis deux fois, mais les affinités ne s'appliquent toujours pas au set d'armes II. Retirez-le et remettez-le à la main."
+    "result_still_missing": "Le joyau a été remis deux fois, mais les affinités ne s'appliquent toujours pas au set d'armes II. Retirez-le et remettez-le à la main.",
+    "result_tree_wait": "L'arbre passif n'a pas pu s'ouvrir, par exemple avant le début d'un combat. La correction sera relancée dès que l'écran change."
 }

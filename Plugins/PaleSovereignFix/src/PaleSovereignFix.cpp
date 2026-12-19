@@ -624,6 +624,8 @@ private:
             m_handledArea = false;
             m_jewelInv = -1;
             m_cursorInv = -1;
+            m_waitScreen = false;
+            m_autoTries = 0;
             m_slowRetry = false;
             m_fixRetried = false;
             if (m_manualAt > 0.0 && m_phase == Phase::Idle) m_manualAt = 0.0;
@@ -656,7 +658,16 @@ private:
         if (m_phase == Phase::Idle) {
             m_guard.Release();   // never blocked while no fix runs
             const bool manual = m_manualAt > 0.0 && now >= m_manualAt && (!m_slowRetry || now - m_treeOpenSeenAt > 300.0);
-            const bool autoDue = m_settings.autoFix && !m_handledArea && now - m_areaAt > 1000.0;
+            bool autoDue = m_settings.autoFix && !m_handledArea && now - m_areaAt > 1000.0;
+            if (autoDue && m_waitScreen) {
+                // The tree did not open (a screen like the battle preparation covers
+                // the game): wait until the game's visible panels change, then for
+                // them to stay the same for 1 s.
+                const std::string sig = UiSignature();
+                if (sig != m_uiSeen) { m_uiSeen = sig; m_uiSeenAt = now; }
+                if (sig == m_uiFailed || now - m_uiSeenAt < 1000.0) autoDue = false;
+                else { m_waitScreen = false; DbgText("the screen changed: automatic fix again"); }
+            }
             if (!manual && !autoDue) return;
             // A held Ctrl, Shift or Alt (the fix key's own, say) would change the
             // plugin's clicks and key press: start once they are let go.
@@ -675,10 +686,11 @@ private:
             const Jewel j = FindJewel();
             if (!j.known) return;   // the scan asked for is not in yet: try again next frame
             if (autoDue && !manual) m_handledArea = true;
+            m_fixAuto = autoDue && !manual;
             m_manualAt = 0.0;
-            if (!j.found) { m_lastKey = "result_no_jewel"; return; }
+            if (!j.found) { DbgText("start check: no jewel found"); m_lastKey = "result_no_jewel"; return; }
             const auto stats = PlayerStats(snap);
-            if (!manual && WeaponSet(snap) == 1 && AffinitiesActive(stats)) { m_lastKey = "result_not_needed"; return; }
+            if (!manual && WeaponSet(snap) == 1 && AffinitiesActive(stats)) { DbgText("start check: affinities already work"); m_lastKey = "result_not_needed"; return; }
             m_before = stats;
             GetCursorPos(&m_mouse);
             m_restoreMouse = true;
@@ -728,6 +740,19 @@ private:
                 m_jewelAddr = j.address;   // the item in the socket while the tree is open
                 m_sockEl = FindSocketElement(j);
                 ZoomBurst(j);
+            } else if (!snap.IsSkillTreeVisible && t > 1200.0) {
+                // The tree never opened: nothing to close (another key press could
+                // open it late).
+                DbgText("the tree did not open");
+                if (m_fixAuto && ++m_autoTries < 3) {
+                    Finish("result_tree_wait");
+                    m_handledArea = false;
+                    m_waitScreen = true;
+                    m_uiFailed = m_uiSeen = UiSignature();
+                    m_uiSeenAt = now;
+                } else {
+                    Finish("result_tree_failed");
+                }
             } else if (t > 2000.0) {
                 CloseAndFinish("result_tree_failed");
             }
@@ -993,6 +1018,17 @@ private:
     // every frame, while the jewel inventory is refreshed in the background
     // (one refresh cycle per reading). Found once per fix as the small tree
     // element centred on the socket's reported position, with the same size.
+    // Which of the game's top-level panels are visible: changes when another
+    // screen (battle preparation, loading) gives way to the game.
+    std::string UiSignature() {
+        std::string s;
+        if (const uintptr_t root = ctx()->Ui.GetGameUiRoot()) {
+            const auto kids = ctx()->Ui.GetChildren(root);
+            for (size_t i = 0; i < kids.size(); ++i)
+                if (ctx()->Ui.IsVisible(kids[i])) s += std::to_string(i) + ",";
+        }
+        return s;
+    }
     std::vector<uintptr_t> TreeElements(LONG W, LONG H) {
         std::vector<uintptr_t> all;
         const uintptr_t root = ctx()->Ui.GetGameUiRoot();
@@ -1133,6 +1169,11 @@ private:
     bool m_seenOut = false;                          // the jewel was seen out of its socket since the right-click
     bool m_socketChecked = false;                    // Verify: the jewel was found back in its socket
     int m_cursorInv = -1;
+    bool m_fixAuto = false;                          // the running fix is the automatic one
+    bool m_waitScreen = false;                       // the automatic fix waits for the screen to change
+    int m_autoTries = 0;                             // automatic fixes in this area whose tree did not open
+    std::string m_uiFailed, m_uiSeen;                // visible panels when the tree failed, now
+    double m_uiSeenAt = 0.0;                         // since when m_uiSeen holds
     int m_closePresses = 0;
     int m_drags = 0, m_stuckDrags = 0;
     POINT m_panFrom{}, m_settle{};
@@ -1157,6 +1198,6 @@ extern "C" PLUGIN_API void DestroyPlugin(Plugin* p) { delete p; }
 POEFIXER_PLUGIN_INFO(
     "PaleSovereignFix",
     "Pale Sovereign Fix",
-    "1.1.2",
+    "1.1.3",
     "why",
     "Re-sockets the Pale Sovereign's Demand jewel after each map change, so its affinities work on weapon set II.")

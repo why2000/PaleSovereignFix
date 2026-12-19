@@ -25,5 +25,6 @@
     "result_done": "Juwel neu eingesetzt.",
     "result_skipped_town": "Stadt oder Versteck, nichts unternommen. Schalte \"Auch in Städten und im Versteck\" ein, um es auch hier zu korrigieren.",
     "result_pan_failed": "Die Ansicht des Passivbaums ließ sich nicht zur Fassung des Juwels verschieben. Öffne den Baum, verschiebe die Ansicht, bis die Fassung sichtbar ist, und schließe ihn wieder.",
-    "result_still_missing": "Das Juwel wurde zweimal neu eingesetzt, aber die Affinitäten fehlen auf Waffenset II weiterhin. Nimm es von Hand heraus und setze es wieder ein."
+    "result_still_missing": "Das Juwel wurde zweimal neu eingesetzt, aber die Affinitäten fehlen auf Waffenset II weiterhin. Nimm es von Hand heraus und setze es wieder ein.",
+    "result_tree_wait": "Der Passivbaum ließ sich nicht öffnen, zum Beispiel vor Beginn eines Kampfes. Die Korrektur läuft erneut, sobald sich der Bildschirm ändert."
 }

@@ -25,5 +25,6 @@
     "result_done": "Joia encaixada de novo.",
     "result_skipped_town": "Cidade ou esconderijo, nada foi feito. Ligue \"Também em cidades e no esconderijo\" para corrigir aqui também.",
     "result_pan_failed": "Não foi possível mover a vista da árvore passiva até o encaixe da joia. Abra a árvore, mova a vista até o encaixe aparecer e feche de novo.",
-    "result_still_missing": "A joia foi encaixada de novo duas vezes, mas as afinidades ainda não aparecem no conjunto de armas II. Tire e coloque de volta à mão."
+    "result_still_missing": "A joia foi encaixada de novo duas vezes, mas as afinidades ainda não aparecem no conjunto de armas II. Tire e coloque de volta à mão.",
+    "result_tree_wait": "Não foi possível abrir a árvore passiva, por exemplo antes de uma batalha começar. A correção roda de novo quando a tela mudar."
 }

@@ -18,6 +18,7 @@ Up to version 1.1.0 the plugin was called SovereignFix and lived in `Plugins\Sov
 
 On weapon set II the plugin first checks whether the affinities already work, and does nothing if they do. On weapon set I it can't see the state of weapon set II, so it always re-sockets.
 
+If the passive tree can't open when the map loads, for example on a battle preparation screen, the plugin waits. It tries again once the game's screen changes, which is when you land on the map. It makes at most 3 attempts per area.
 Towns and hideouts are left alone unless **Also in town and hideout** is on. An optional **Fix key** re-sockets the jewel once whenever you press it in the game. It can also include Ctrl, Shift or Alt.
 
 If the socket is outside the tree view, the plugin zooms the tree out and drags it until the socket is in view. Each drag starts on empty space, never on a passive, so no point can be allocated. If the tree was already open when the fix started, it stays open afterwards.

@@ -25,5 +25,6 @@
     "result_done": "Joya engastada de nuevo.",
     "result_skipped_town": "Ciudad o escondite, no se hizo nada. Activa \"También en ciudades y escondites\" para corregirlo aquí también.",
     "result_pan_failed": "No se pudo mover la vista del árbol de pasivas hasta el engaste de la joya. Abre el árbol, mueve la vista hasta que se vea el engaste y vuelve a cerrarlo.",
-    "result_still_missing": "La joya se engastó de nuevo dos veces, pero las afinidades siguen sin aparecer con el set de armas II. Sácala y vuelve a ponerla a mano."
+    "result_still_missing": "La joya se engastó de nuevo dos veces, pero las afinidades siguen sin aparecer con el set de armas II. Sácala y vuelve a ponerla a mano.",
+    "result_tree_wait": "No se pudo abrir el árbol de pasivas, por ejemplo antes de que empiece una batalla. La corrección se repetirá cuando cambie la pantalla."
 }
