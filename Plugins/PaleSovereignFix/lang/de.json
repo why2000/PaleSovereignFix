@@ -1,5 +1,5 @@
 {
-    "card_main": "Sovereign Fix",
+    "card_main": "Pale Sovereign Fix",
     "card_main_help": "Nimmt das Juwel Forderung der Blassen Herrscherin nach jedem Kartenwechsel aus seiner Fassung im Passivbaum und setzt es wieder ein, damit seine Affinitäten auf Waffenset II wieder wirken. Das Spiel pausiert, solange der Passivbaum offen ist, daher ist das direkt nach dem Laden einer Karte sicher. Esc bricht eine laufende Korrektur ab.",
     "status_running": "Korrigiert",
     "status_off": "Aus",

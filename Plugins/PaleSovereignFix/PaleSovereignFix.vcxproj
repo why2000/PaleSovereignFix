@@ -13,7 +13,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <ProjectGuid>{B2307D33-D489-4935-A096-59166328C4CB}</ProjectGuid>
-    <RootNamespace>SovereignFix</RootNamespace>
+    <RootNamespace>PaleSovereignFix</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -34,14 +34,14 @@
   <ImportGroup Label="ExtensionSettings">
   </ImportGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <OutDir>$(SolutionDir)x64\Release\Plugins\SovereignFix\</OutDir>
+    <OutDir>$(SolutionDir)x64\Release\Plugins\PaleSovereignFix\</OutDir>
     <IntDir>$(Configuration)\</IntDir>
-    <TargetName>SovereignFix</TargetName>
+    <TargetName>PaleSovereignFix</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <OutDir>$(SolutionDir)x64\Debug\Plugins\SovereignFix\</OutDir>
+    <OutDir>$(SolutionDir)x64\Debug\Plugins\PaleSovereignFix\</OutDir>
     <IntDir>$(Configuration)\</IntDir>
-    <TargetName>SovereignFix</TargetName>
+    <TargetName>PaleSovereignFix</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -82,7 +82,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="src\SovereignFix.cpp" />
+    <ClCompile Include="src\PaleSovereignFix.cpp" />
     <ClCompile Include="..\..\POEFixer\imgui\imgui.cpp" />
     <ClCompile Include="..\..\POEFixer\imgui\imgui_draw.cpp" />
     <ClCompile Include="..\..\POEFixer\imgui\imgui_tables.cpp" />

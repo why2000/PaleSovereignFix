@@ -1,5 +1,5 @@
 {
-    "card_main": "Sovereign Fix",
+    "card_main": "Pale Sovereign Fix",
     "card_main_help": "マップを切り替えるたびに、青白い君主の要求をパッシブツリーのソケットから外して入れ直し、武器セットIIでもアフィニティが効くようにします。パッシブツリーを開いている間はゲームが一時停止するので、マップ読み込み直後でも安全です。Escで実行中の修正を止められます。",
     "status_running": "修正中",
     "status_off": "オフ",

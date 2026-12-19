@@ -1,6 +1,6 @@
 # Game-patch maintenance
 
-Sovereign Fix reads a few things from the game through POEFixer. Nothing in it is an address or an offset, so it depends only on these staying the same.
+Pale Sovereign Fix reads a few things from the game through POEFixer. Nothing in it is an address or an offset, so it depends only on these staying the same.
 
 | Item | Used for | If it changes |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Sovereign Fix
+# Pale Sovereign Fix
 
 A POEFixer plugin that works around a Path of Exile 2 bug with the unique jewel Pale Sovereign's Demand.
 
@@ -8,7 +8,8 @@ After every area change (maps, hideout, towns), the jewel's affinities stop appl
 
 ## Install
 
-Download `PaleSovereignFix.zip` from the Releases page and extract it into the POEFixer folder. It creates `Plugins\SovereignFix\`. Then enable the plugin in the Plugins tab.
+Download `PaleSovereignFix.zip` from the Releases page and extract it into the POEFixer folder. It creates `Plugins\PaleSovereignFix\`. Then enable the plugin in the Plugins tab.
+Up to version 1.1.0 the plugin was called SovereignFix and lived in `Plugins\SovereignFix\`. If you have that folder, delete it after installing so the plugin doesn't run twice. To keep your settings, first copy `Plugins\SovereignFix\config\` to `Plugins\PaleSovereignFix\config\`.
 
 ## Use
 
@@ -41,8 +42,8 @@ Press Esc to stop a running fix. If the plugin is stopped while the jewel is on 
 The plugin compiles against the POEFixer plugin SDK, which is not included here.
 
 1. Clone [POEFixer/ExamplePlugin](https://github.com/POEFixer/ExamplePlugin). It has the `POEFixer/` SDK folder, `tools/` and the `Directory.Build.*` files.
-2. Copy `SovereignFix.sln` and `Plugins/SovereignFix/` from this repository into that clone.
-3. Open `SovereignFix.sln` and build **Release | x64**. The DLL is written to `x64\Release\Plugins\SovereignFix\SovereignFix.dll`.
+2. Copy `PaleSovereignFix.sln` and `Plugins/PaleSovereignFix/` from this repository into that clone.
+3. Open `PaleSovereignFix.sln` and build **Release | x64**. The DLL is written to `x64\Release\Plugins\PaleSovereignFix\PaleSovereignFix.dll`.
 4. Run `python make_zip.py <path of the clone>` to build `PaleSovereignFix.zip`.
 
-After editing `lang/en.json`, run `python tools/plugin_i18n/gen.py Plugins/SovereignFix`. To check every language, run `python tools/plugin_i18n/gen.py --gate --check Plugins/SovereignFix`.
+After editing `lang/en.json`, run `python tools/plugin_i18n/gen.py Plugins/PaleSovereignFix`. To check every language, run `python tools/plugin_i18n/gen.py --gate --check Plugins/PaleSovereignFix`.

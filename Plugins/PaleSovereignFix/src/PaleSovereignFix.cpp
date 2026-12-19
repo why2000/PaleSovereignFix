@@ -1,4 +1,4 @@
-// SovereignFix: re-sockets the Pale Sovereign's Demand jewel after each area
+// PaleSovereignFix: re-sockets the Pale Sovereign's Demand jewel after each area
 // change, so its affinities work on weapon set II again (a game bug: they are
 // lost on every map change until the jewel is taken out and put back).
 //
@@ -337,9 +337,9 @@ private:
 
 }  // namespace
 
-class SovereignFixPlugin : public Plugin {
+class PaleSovereignFixPlugin : public Plugin {
 public:
-    const char* GetName() const override { return "SovereignFix"; }
+    const char* GetName() const override { return "PaleSovereignFix"; }
 
     void OnEnable(bool) override {
         BindImGui();
@@ -987,12 +987,12 @@ private:
     std::string m_lastKey;
 };
 
-extern "C" PLUGIN_API Plugin* CreatePlugin() { return new SovereignFixPlugin(); }
+extern "C" PLUGIN_API Plugin* CreatePlugin() { return new PaleSovereignFixPlugin(); }
 extern "C" PLUGIN_API void DestroyPlugin(Plugin* p) { delete p; }
 
 POEFIXER_PLUGIN_INFO(
-    "SovereignFix",
-    "Sovereign Fix",
-    "1.1.0",
+    "PaleSovereignFix",
+    "Pale Sovereign Fix",
+    "1.1.1",
     "why",
     "Re-sockets the Pale Sovereign's Demand jewel after each map change, so its affinities work on weapon set II.")

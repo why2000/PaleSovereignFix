@@ -1,5 +1,5 @@
 {
-    "card_main": "Sovereign Fix",
+    "card_main": "Pale Sovereign Fix",
     "card_main_help": "지도를 바꿀 때마다 창백한 군주의 요구를 패시브 트리 소켓에서 빼고 다시 끼워, 무기 세트 II에서도 친화력이 다시 적용되게 합니다. 패시브 트리를 열어 두는 동안 게임이 일시 정지되므로 지도를 불러온 직후에도 안전합니다. Esc를 누르면 진행 중인 수정을 멈춥니다.",
     "status_running": "수정 중",
     "status_off": "꺼짐",

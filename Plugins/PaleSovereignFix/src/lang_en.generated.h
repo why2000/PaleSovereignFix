@@ -7,7 +7,7 @@
 #endif
 
 inline constexpr PluginSDK::I18n::Entry kPluginLangEn[] = {
-    { "card_main", "Sovereign Fix" },
+    { "card_main", "Pale Sovereign Fix" },
     { "card_main_help", "Takes the Pale Sovereign's Demand jewel out of its passive tree socket and puts it back after each map change, so its affinities work on weapon set II again. The game pauses while the passive tree is open, so this is safe right after a map loads. Press Esc to stop a running fix." },
     { "result_area_changed", "Stopped because the area changed." },
     { "result_cancelled", "Stopped with Esc." },

@@ -1,5 +1,5 @@
 {
-    "card_main": "Sovereign Fix",
+    "card_main": "Pale Sovereign Fix",
     "card_main_help": "每次換地圖後，把蒼白君主的號令從天賦樹的插槽取出再放回去，讓它的親和效果在武器組 II 也重新生效。開著天賦樹時遊戲會暫停，所以在地圖剛載入時這樣做也很安全。按 Esc 可以停止進行中的修正。",
     "status_running": "修正中",
     "status_off": "已關閉",
