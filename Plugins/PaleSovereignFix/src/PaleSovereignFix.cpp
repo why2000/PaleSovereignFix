@@ -60,10 +60,97 @@ constexpr ULONG_PTR kMagic = 0x53465849;   // 'SFXI': marks our own injected inp
 const int kDefaultAffinityStats[] = { 29314, 29315, 29316, 29317, 29318, 29319, 29320, 29321, 29322, 29323,
                                       29324, 29325, 29326, 29327, 29328, 29329, 29330, 29331, 29332 };
 
+// A key binding: the virtual-key code in the low byte, the modifiers held with
+// it above (so Ctrl+U is 0x155). Settings saved before modifiers were supported
+// hold the bare key, which reads the same.
+constexpr int kModCtrl = 0x100, kModShift = 0x200, kModAlt = 0x400, kModMask = 0x700;
+int KeyVk(int combo) { return combo & 0xFF; }
+std::string ComboName(int combo) {
+    std::string s;
+    if (combo & kModCtrl) s += "Ctrl+";
+    if (combo & kModShift) s += "Shift+";
+    if (combo & kModAlt) s += "Alt+";
+    return s + PluginUi::KeyName(KeyVk(combo));
+}
+// The key and every modifier of the binding are held now (other modifiers may be too).
+bool ComboHeld(int combo) {
+    const int vk = KeyVk(combo);
+    if (vk == 0 || (GetAsyncKeyState(vk) & 0x8000) == 0) return false;
+    if ((combo & kModCtrl) && (GetAsyncKeyState(VK_CONTROL) & 0x8000) == 0) return false;
+    if ((combo & kModShift) && (GetAsyncKeyState(VK_SHIFT) & 0x8000) == 0) return false;
+    if ((combo & kModAlt) && (GetAsyncKeyState(VK_MENU) & 0x8000) == 0) return false;
+    return true;
+}
+// PluginUi::HotkeyCapture with modifiers: click, then press a key, alone or
+// with Ctrl, Shift and/or Alt held. A modifier alone is not a binding (it is
+// waiting for its key). Mouse buttons only with allowMouse (the passive tree
+// key is pressed as a keyboard key).
+bool ComboCapture(const char* id, int* combo, const char* tip, bool allowClear, bool allowMouse) {
+    using namespace PluginUi;
+    namespace d = PluginUi::detail;
+    if (!combo) return false;
+    bool changed = false;
+    ImGui::PushID(id);
+    const ImGuiID self = ImGui::GetID("##capture");
+    ImGuiID& capturing = d::CapturingId();
+    const bool waiting = capturing == self;
+    const std::string name = ComboName(*combo);
+    char label[d::kLabelBytes];
+    d::JoinLabel(label, sizeof(label),
+                 { d::Sv(waiting ? I18n::KitText("plugin_kit_press_key", "Press a key... (Esc cancels)") : name.c_str()) },
+                 "capture");
+    const float w = (std::max)(ImGui::GetFontSize() * 7.0f, ButtonWidth(label));
+    const bool clicked = waiting ? ImGui::Button(label, ImVec2(w, 0.0f)) : SubtleButton(label, ImVec2(w, 0.0f));
+    const bool hovered = ImGui::IsItemHovered();
+    Tip(tip);
+    if (clicked && !waiting) {
+        capturing = self;
+    } else if (waiting) {
+        int vk = -1;
+        if (ImGui::IsKeyPressed(ImGuiKey_Escape, false)) {
+            capturing = 0;
+        } else if (ImGui::IsMouseClicked(ImGuiMouseButton_Left) && !hovered) {
+            capturing = 0;
+        } else {
+            if (allowMouse) {
+                if (ImGui::IsMouseClicked(ImGuiMouseButton_Right)) vk = 0x02;
+                else if (ImGui::IsMouseClicked(ImGuiMouseButton_Middle)) vk = 0x04;
+                else if (ImGui::IsMouseClicked(3)) vk = 0x05;
+                else if (ImGui::IsMouseClicked(4)) vk = 0x06;
+            }
+            int count = 0;
+            const d::KeyRow* rows = d::KeyTable(count);
+            for (int i = 0; i < count && vk < 0; ++i) {
+                if (rows[i].vk == VK_CONTROL || rows[i].vk == VK_SHIFT || rows[i].vk == VK_MENU) continue;
+                if (ImGui::IsKeyPressed(rows[i].key, false)) vk = rows[i].vk;
+            }
+        }
+        if (vk >= 0) {
+            const ImGuiIO& io = ImGui::GetIO();
+            const int c = vk | (io.KeyCtrl ? kModCtrl : 0) | (io.KeyShift ? kModShift : 0) | (io.KeyAlt ? kModAlt : 0);
+            capturing = 0;
+            if (*combo != c) { *combo = c; changed = true; }
+        }
+    }
+    if (allowClear) {
+        ImGui::SameLine();
+        ImGui::BeginDisabled(*combo == 0 && !waiting);
+        char clearLabel[d::kLabelBytes];
+        d::JoinLabel(clearLabel, sizeof(clearLabel), { d::Sv(I18n::KitText("plugin_kit_clear", "Clear")) }, "clear");
+        if (SubtleButton(clearLabel)) {
+            if (capturing == self) capturing = 0;
+            if (*combo != 0) { *combo = 0; changed = true; }
+        }
+        ImGui::EndDisabled();
+        Tip(I18n::KitText("plugin_kit_clear_tip", "Removes the binding."));
+    }
+    ImGui::PopID();
+    return changed;
+}
 struct Settings {
     bool autoFix = true;
     bool inTownAndHideout = false;
-    int treeKey = 'P';
+    int treeKey = 'P';       // with modifiers (kModCtrl...)
     int fixKey = 0;          // runs the fix once when pressed in game; 0 = none
     std::set<int> learned;   // affinity stat keys seen after a re-socket
 
@@ -93,8 +180,8 @@ struct Settings {
             const std::string k = line.substr(0, eq), v = line.substr(eq + 1);
             if (k == "AutoFix") autoFix = v == "1";
             else if (k == "InTownAndHideout") inTownAndHideout = v == "1";
-            else if (k == "TreeKey") treeKey = toInt(v, 0, 0xFE, 'P');
-            else if (k == "FixKey") fixKey = toInt(v, 0, 0xFE, 0);
+            else if (k == "TreeKey") treeKey = toInt(v, 0, kModMask | 0xFE, 'P');
+            else if (k == "FixKey") fixKey = toInt(v, 0, kModMask | 0xFE, 0);
             else if (k == "AffinityStats") {
                 learned.clear();
                 std::stringstream ss(v);
@@ -150,17 +237,26 @@ private:
                 m_busy = true;
             }
             if (s.kind == Step::Key) {
-                INPUT in[2] = {};
-                for (int i = 0; i < 2; ++i) {
-                    in[i].type = INPUT_KEYBOARD;
-                    in[i].ki.wVk = static_cast<WORD>(s.vk);
-                    in[i].ki.wScan = static_cast<WORD>(MapVirtualKeyW(s.vk, MAPVK_VK_TO_VSC));
-                    in[i].ki.dwExtraInfo = kMagic;
+                // s.vk is a binding: the modifiers go down first and up last.
+                // A modifier the player already holds is left alone.
+                const int vk = KeyVk(s.vk);
+                const int mods[3] = { (s.vk & kModCtrl) ? VK_CONTROL : 0, (s.vk & kModShift) ? VK_SHIFT : 0,
+                                      (s.vk & kModAlt) ? VK_MENU : 0 };
+                bool pressed[3] = {};
+                for (int i = 0; i < 3; ++i) {
+                    if (!mods[i] || (GetAsyncKeyState(mods[i]) & 0x8000)) continue;
+                    SendKey(mods[i], false);
+                    pressed[i] = true;
+                    Sleep(10);
                 }
-                in[1].ki.dwFlags = KEYEVENTF_KEYUP;
-                SendInput(1, &in[0], sizeof(INPUT));
+                SendKey(vk, false);
                 Sleep(30);
-                SendInput(1, &in[1], sizeof(INPUT));
+                SendKey(vk, true);
+                for (int i = 2; i >= 0; --i) {
+                    if (!pressed[i]) continue;
+                    Sleep(10);
+                    SendKey(mods[i], true);
+                }
             } else if (s.kind == Step::MoveTo) {
                 MoveMouse(s.pt);
             } else if (s.kind == Step::Wheel) {
@@ -250,6 +346,15 @@ private:
             std::lock_guard<std::mutex> l(m_m);
             m_busy = false;
         }
+    }
+    static void SendKey(int vk, bool up) {
+        INPUT in{};
+        in.type = INPUT_KEYBOARD;
+        in.ki.wVk = static_cast<WORD>(vk);
+        in.ki.wScan = static_cast<WORD>(MapVirtualKeyW(vk, MAPVK_VK_TO_VSC));
+        in.ki.dwFlags = up ? KEYEVENTF_KEYUP : 0;
+        in.ki.dwExtraInfo = kMagic;
+        SendInput(1, &in, sizeof(INPUT));
     }
     static void MoveMouse(POINT pt) {
         const int vx = GetSystemMetrics(SM_XVIRTUALSCREEN), vy = GetSystemMetrics(SM_YVIRTUALSCREEN);
@@ -375,9 +480,9 @@ public:
         changed |= Check(I18n::Tr("settings_town"), "inTown", &m_settings.inTownAndHideout, I18n::Tr("settings_town_tip"));
         const LabelColumn col({ I18n::Tr("settings_tree_key"), I18n::Tr("settings_fix_key") });
         col.Row(I18n::Tr("settings_tree_key"));
-        changed |= HotkeyCapture("##treeKey", &m_settings.treeKey, I18n::Tr("settings_tree_key_tip"), false);
+        changed |= ComboCapture("##treeKey", &m_settings.treeKey, I18n::Tr("settings_tree_key_tip"), false, false);
         col.Row(I18n::Tr("settings_fix_key"));
-        changed |= HotkeyCapture("##fixKey", &m_settings.fixKey, I18n::Tr("settings_fix_key_tip"));
+        changed |= ComboCapture("##fixKey", &m_settings.fixKey, I18n::Tr("settings_fix_key_tip"), true, true);
         EndCard();
         if (changed) m_settings.Save(DirectoryPath());
     }
@@ -442,6 +547,23 @@ private:
         }
         return j;
     }
+    // The item held on the cursor is in the Cursor1 inventory. 1: the jewel is
+    // on the cursor, 0: it is not, -1: no fresh reading (yet).
+    int JewelOnCursor() {
+        if (m_cursorInv < 0) {
+            for (const auto& i : ctx()->Inventory.GetAll()) {
+                const char* n = ctx()->Inventory.GetName(i.InventoryId);
+                if (n && std::string(n) == "Cursor1") { m_cursorInv = i.InventoryId; break; }
+            }
+            if (m_cursorInv < 0) return -1;
+        }
+        ctx()->Inventory.Scan(m_cursorInv);
+        const auto snap = ctx()->Inventory.ReadSnapshot(m_cursorInv);
+        if (!snap.Supported || !snap.Ready) return -1;
+        for (const auto& it : snap.Value.Items)
+            if (IsSovereign(it)) return 1;
+        return 0;
+    }
     bool IsSovereign(const InventoryItem& it) {
         if (it.Path.find("JewelDiamond") == std::string::npos) return false;
         if (it.UniqueName.find("Pale Sovereign") != std::string::npos) return true;
@@ -501,6 +623,7 @@ private:
             m_areaAt = now;
             m_handledArea = false;
             m_jewelInv = -1;
+            m_cursorInv = -1;
             m_slowRetry = false;
             m_fixRetried = false;
             if (m_manualAt > 0.0 && m_phase == Phase::Idle) m_manualAt = 0.0;
@@ -510,7 +633,7 @@ private:
         // Esc cancels a running fix.
         const bool esc = (GetAsyncKeyState(VK_ESCAPE) & 0x8000) != 0;
         if (m_phase != Phase::Idle && esc && !m_escWasDown) {
-            if (m_phase == Phase::Placing) {
+            if (m_phase == Phase::Picking || m_phase == Phase::Placing) {   // the jewel may be on the cursor
                 m_guard.Release();
                 m_lastKey = "result_cancelled_cursor";
                 m_phase = Phase::Idle;
@@ -526,7 +649,7 @@ private:
         {
             const int fk = m_settings.fixKey;
             const bool down = fk > 0 && fk != m_settings.treeKey && ctx()->Game.IsForeground() &&
-                              !PluginUi::IsCapturingHotkey() && (GetAsyncKeyState(fk) & 0x8000) != 0;
+                              !PluginUi::IsCapturingHotkey() && ComboHeld(fk);
             if (down && !m_fixWasDown && m_phase == Phase::Idle) m_manualAt = now;
             m_fixWasDown = down;
         }
@@ -535,6 +658,9 @@ private:
             const bool manual = m_manualAt > 0.0 && now >= m_manualAt && (!m_slowRetry || now - m_treeOpenSeenAt > 300.0);
             const bool autoDue = m_settings.autoFix && !m_handledArea && now - m_areaAt > 1000.0;
             if (!manual && !autoDue) return;
+            // A held Ctrl, Shift or Alt (the fix key's own, say) would change the
+            // plugin's clicks and key press: start once they are let go.
+            if ((GetAsyncKeyState(VK_CONTROL) | GetAsyncKeyState(VK_SHIFT) | GetAsyncKeyState(VK_MENU)) & 0x8000) return;
             if (!SafeToAct()) {
                 if (manual) { m_manualAt = 0.0; m_lastKey = "result_not_safe"; }
                 return;   // automatic: try again next frame
@@ -657,35 +783,51 @@ private:
             StartPan(moved);
             break;
         }
-        // Right-click, then the left-click m_gapMs later, no reading in between.
-        // One reading at the end: the jewel in its socket = done (close the
-        // tree); not there = still on the cursor (left-click again). Whether
-        // the right-click took it out at all is checked by the affinities after
-        // the tree closes (Verify), which retries the fix once if needed.
+        // Right-click, then the left-click m_gapMs later without waiting for the
+        // jewel to show up on the cursor. Then: the jewel back in its socket =
+        // done (close the tree, see Placing for when that is trusted); on the
+        // cursor = left-click again. Whether the right-click took it out at all
+        // is checked by the affinities after the tree closes (Verify), which
+        // retries the fix once if needed.
         case Phase::Picking: {
+            {   // the jewel may already be out: note it (Placing needs to know)
+                const Jewel j = FindJewel();
+                if (j.known && j.stamp != m_clickStamp && (!j.found || JewelOnCursor() == 1)) m_seenOut = true;
+            }
             if (t < m_gapMs) break;
             m_clickStamp = FindJewel().stamp;
             m_inj.Push({ Injector::Step::Click, 0, m_socket });
             m_phase = Phase::Placing;
             m_stepAt = now;
-            m_placeRetried = false;
-            DbgText("left-click (put back)");
+            m_leftAt = now;
+            m_leftClicks = 1;
+            DbgText(std::string("left-click (put back)") + (m_seenOut ? ", jewel already seen out" : ""));
             break;
         }
+        // The game takes the jewel out when it handles the right-click, which
+        // often comes after the first left-click, sometimes a few hundred ms
+        // after the right-click. Until then the jewel still reads as socketed,
+        // and closing the tree then leaves it on the cursor. So "in the socket"
+        // counts as back only once the jewel was seen out of it since the
+        // right-click, or when the right-click is long past (out and back in
+        // between two readings, or it never took: Verify sees that).
         case Phase::Placing: {
             const Jewel j = FindJewel();
+            const int cursor = JewelOnCursor();
             const bool fresh = j.known && j.stamp != m_clickStamp && t > 40.0;
-            if (fresh && j.found) {
-                Dbg("jewel back", j);
+            const bool out = fresh && (!j.found || cursor == 1);
+            if (out && !m_seenOut) { m_seenOut = true; DbgText("jewel seen out of the socket"); }
+            if (fresh && j.found && cursor != 1 && (m_seenOut || now - m_rightAt > kLatePickMs)) {
+                Dbg(m_seenOut ? "jewel back" : "jewel in socket, never seen out", j);
                 m_guard.Release();   // re-socketed: your mouse is yours again
                 CloseAndFinish(nullptr);
-            } else if (fresh && !j.found && t > 150.0 && !m_placeRetried) {
-                // Still on the cursor: left-click once more.
-                m_placeRetried = true;
+            } else if (out && now - m_leftAt > 150.0 && m_leftClicks < 4) {
+                // On the cursor: left-click again.
                 m_clickStamp = j.stamp;
-                Dbg("on the cursor, left-click again", j);
+                ++m_leftClicks;
+                m_leftAt = now;
+                Dbg(cursor == 1 ? "on the cursor (cursor inventory), left-click again" : "on the cursor, left-click again", j);
                 m_inj.Push({ Injector::Step::Click, 0, m_socket });
-                m_stepAt = now;
             } else if (t > 2000.0) {
                 Dbg("place failed", j);
                 // Leave the tree open: the jewel is probably on the cursor.
@@ -704,15 +846,30 @@ private:
                 if (m_closeKey) { Finish(m_closeKey); break; }
                 m_phase = Phase::Verify;
                 m_stepAt = now;
+                m_socketChecked = false;
                 if (m_restoreMouse) m_inj.Push({ Injector::Step::MoveTo, 0, m_mouse });
                 m_restoreMouse = false;
             }
             break;
         case Phase::Verify: {
             if (t < 300.0) break;
+            if (!m_socketChecked) {   // the jewel must be in its socket, not on the cursor
+                const Jewel j = FindJewel();
+                const int cursor = JewelOnCursor();
+                if ((!j.known || cursor < 0) && t < 1000.0) break;
+                m_socketChecked = true;
+                if ((j.known && !j.found) || cursor == 1) {
+                    Dbg(cursor == 1 ? "after close: jewel on the cursor" : "after close: jewel NOT in its socket", j);
+                    m_guard.Release();
+                    m_slowRetry = false;
+                    m_lastKey = "result_place_failed";
+                    m_phase = Phase::Idle;
+                    break;
+                }
+            }
             const auto stats = PlayerStats(snap);
-            // The stats follow the re-socket with a delay: wait for them up to 1.5 s.
-            if (WeaponSet(snap) == 1 && !AffinitiesActive(stats) && t < 1500.0) break;
+            // The stats follow the re-socket with a delay: wait for them up to 0.8 s.
+            if (WeaponSet(snap) == 1 && !AffinitiesActive(stats) && t < 800.0) break;
             // Learn the affinity stats: what appeared after the re-socket.
             std::set<int> added;
             for (int k : stats) if (!m_before.count(k)) added.insert(k);
@@ -927,6 +1084,8 @@ private:
         m_stepAt = NowMs();
         m_gapMs = m_slowRetry ? 250.0 : 90.0;
         m_pickTries = 0;
+        m_rightAt = NowMs();
+        m_seenOut = false;
         Dbg("right-click (take out)", j);
     }
 
@@ -968,7 +1127,12 @@ private:
     uint64_t m_clickStamp = 0, m_panStamp = 0;
     double m_gapMs = 120.0;     // right-click to left-click; grows when the jewel did not come out in time
     int m_pickTries = 0;
-    bool m_placeRetried = false;
+    static constexpr double kLatePickMs = 450.0;   // after this long a right-click that took the jewel out has shown it
+    double m_rightAt = 0.0, m_leftAt = 0.0;          // the right-click, the last left-click
+    int m_leftClicks = 0;
+    bool m_seenOut = false;                          // the jewel was seen out of its socket since the right-click
+    bool m_socketChecked = false;                    // Verify: the jewel was found back in its socket
+    int m_cursorInv = -1;
     int m_closePresses = 0;
     int m_drags = 0, m_stuckDrags = 0;
     POINT m_panFrom{}, m_settle{};
@@ -993,6 +1157,6 @@ extern "C" PLUGIN_API void DestroyPlugin(Plugin* p) { delete p; }
 POEFIXER_PLUGIN_INFO(
     "PaleSovereignFix",
     "Pale Sovereign Fix",
-    "1.1.1",
+    "1.1.2",
     "why",
     "Re-sockets the Pale Sovereign's Demand jewel after each map change, so its affinities work on weapon set II.")

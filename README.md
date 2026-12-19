@@ -13,25 +13,25 @@ Up to version 1.1.0 the plugin was called SovereignFix and lived in `Plugins\Sov
 
 ## Use
 
-1. Open the plugin's settings. If the passive tree doesn't open with P in your game, set the **Passive tree key**.
+1. Open the plugin's settings. If the passive tree doesn't open with P in your game, set the **Passive tree key**. It can include Ctrl, Shift or Alt, for example Ctrl+U.
 2. Play as usual. About 1 second after a new area loads, the plugin opens the passive tree, right-clicks the jewel out of its socket, puts it back and closes the tree. The game is paused while the tree is open.
 
 On weapon set II the plugin first checks whether the affinities already work, and does nothing if they do. On weapon set I it can't see the state of weapon set II, so it always re-sockets.
 
-Towns and hideouts are left alone unless **Also in town and hideout** is on. An optional **Fix key** re-sockets the jewel once whenever you press it in the game.
+Towns and hideouts are left alone unless **Also in town and hideout** is on. An optional **Fix key** re-sockets the jewel once whenever you press it in the game. It can also include Ctrl, Shift or Alt.
 
 If the socket is outside the tree view, the plugin zooms the tree out and drags it until the socket is in view. Each drag starts on empty space, never on a passive, so no point can be allocated. If the tree was already open when the fix started, it stays open afterwards.
 
 While a fix runs, your own mouse is blocked, so moving it can't throw the clicks or drags off. The block ends as soon as the jewel is back in its socket, when the fix stops for any reason, and after 4 seconds at the latest. The keyboard is never blocked.
 
-After the tree closes, the plugin checks on weapon set II that the affinities are back, and runs the fix once more with slower clicks if they aren't.
+After the tree closes, the plugin checks that the jewel is in its socket and not on your cursor. On weapon set II it also waits up to 0.8 seconds for the affinities to come back, and runs the fix once more with slower clicks if they don't.
 
 Press Esc to stop a running fix. If the plugin is stopped while the jewel is on your cursor, it tells you so, and you put the jewel back by hand.
 
 ## How it works
 
 - The jewel's socket position comes from the game's passive jewel inventory, which gives each socketed jewel's rectangle on screen while the passive tree is open. Nothing has to be set up. While the plugin zooms and drags, it follows the socket's own tree element, which can be read every frame.
-- The clicks follow each other without waiting. One reading at the end confirms the jewel is back in its socket.
+- The clicks follow each other without waiting. The game often takes the jewel out only after the first left-click, so the plugin closes the tree only after it has seen the jewel leave the socket and come back. It reads the socket and the game's cursor inventory for that, and left-clicks again while the jewel is on the cursor.
 - Whether the affinities work is read from the player's stats. The plugin remembers which stats appear after its first re-socket, so a patch that renumbers stats doesn't break it.
 - The game's memory is only read, never written. Input is sent with the normal Windows input functions.
 

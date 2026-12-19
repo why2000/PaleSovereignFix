@@ -5,6 +5,7 @@ Pale Sovereign Fix reads a few things from the game through POEFixer. Nothing in
 | Item | Used for | If it changes |
 |---|---|---|
 | Inventory name `PassiveJewels1` | Finding the socketed jewels and their on-screen rectangles | "No Pale Sovereign's Demand found" |
+| Inventory name `Cursor1` | Seeing the jewel on the cursor between the clicks and after the tree closes | The plugin relies on the socket alone, and waits 0.45 s after the right-click before trusting a socketed jewel |
 | Item path containing `JewelDiamond`, and a mod whose stat key contains `conquerors_demand` (or the English name) | Recognising the jewel | "No Pale Sovereign's Demand found" |
 | Right-click takes a socketed jewel out, left-click with a jewel on the cursor puts it in | The fix itself | "Clicking the socket did not take the jewel out", nothing changed |
 | Stats `is_tracking_*_mod_affinity` (keys 29314-29332 in the build of 2026-12-18) | First check of whether the affinities work, until the plugin has learned the stats from a re-socket | The plugin re-sockets in every area (harmless) and learns the new keys |
